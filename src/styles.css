@@ -492,3 +492,4 @@ h1, h2, h3, p { margin: 0; }
 .copy-doc { min-height: 150px; }
 .save-dialog { left: 400px; top: 30px; width: 420px; z-index: 5; }
 .deckrepo .h-lg { font-size: 80px; }
+.linus .credit { font-size: 15px; color: var(--muted); margin-top: 4px; }

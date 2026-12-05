@@ -20,6 +20,8 @@ export const config = {
     lastYear: "media/last-year.png",
     // A photo of Linus Torvalds you have the right to use, e.g. from Wikimedia Commons (credit the photographer).
     linus: "media/linus.jpg",
+    // Credit line shown under the photo, e.g. "Name / Wikimedia Commons, CC BY-SA 4.0"
+    linusCredit: "",
     demoVideo: "media/demo.mp4",
     broken: "media/broken.png",
     restored: "media/restored.png",

@@ -18,6 +18,7 @@ export function OriginSlide({ step }: SlideProps) {
           <figcaption>
             <strong>Linus Torvalds</strong>
             <span>Created Linux (1991) and Git (2005)</span>
+            {config.media.linusCredit && <small className="credit">Photo: {config.media.linusCredit}</small>}
           </figcaption>
         </motion.figure>
         <div className="origin-right">
