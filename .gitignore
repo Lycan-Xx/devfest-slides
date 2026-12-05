@@ -4,3 +4,4 @@ dist-usb
 src/generated
 *.log
 .DS_Store
+*.tsbuildinfo
