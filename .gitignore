@@ -1,0 +1,6 @@
+node_modules
+dist
+dist-usb
+src/generated
+*.log
+.DS_Store
