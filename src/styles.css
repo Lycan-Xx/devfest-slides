@@ -369,3 +369,126 @@ h1, h2, h3, p { margin: 0; }
 .p-notes ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 12px; }
 .p-notes li { font-size: 24px; line-height: 1.35; }
 .p-nav { display: flex; justify-content: center; gap: 12px; padding: 10px 0 16px; }
+
+/* ---------- Rehearsal changes (5 Dec) ---------- */
+.link { color: var(--blue); text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.15em; font-weight: 650; }
+.frame-dark .link { color: #8ab4f8; }
+.nowrap { white-space: nowrap; }
+.media.portrait { aspect-ratio: 4 / 5; }
+.media-missing span { font-size: 20px; }
+
+.origin { display: grid; grid-template-columns: 400px 1fr; gap: 70px; align-items: center; }
+.origin-right { display: flex; flex-direction: column; gap: 34px; }
+.origin .h-lg { font-size: 84px; }
+.origin .lead { font-size: 36px; }
+.linus { margin: 0; background: #fff; border: 6px solid var(--ink); border-radius: 26px; overflow: hidden; box-shadow: 16px 16px 0 var(--yellow); }
+.linus figcaption { padding: 18px 24px 22px; border-top: 5px solid var(--ink); display: flex; flex-direction: column; gap: 4px; }
+.linus figcaption strong { font-size: 34px; }
+.linus figcaption span { font-size: 22px; color: var(--muted); }
+.timeline-items { gap: 36px; }
+.t-date { font-size: 38px; }
+.t-text { font-size: 28px; }
+.first-commit .terminal-body { font-size: 28px; }
+
+.group { display: flex; flex-direction: column; gap: 50px; }
+.group-copies { display: grid; grid-template-columns: repeat(5, 1fr); gap: 30px; }
+.copy { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.copy-doc { width: 100%; background: #fff; border: 5px solid var(--ink); border-top-width: 16px; border-radius: 16px; padding: 22px 22px 30px; transition: background 0.3s; }
+.copy-file { font-family: var(--mono); font-size: 22px; font-weight: 700; }
+.copy-part { font-size: 30px; margin-top: 14px; font-weight: 650; }
+.copy-name { font-size: 26px; color: var(--muted); font-weight: 600; }
+.copy-clash .copy-doc { background: #fde3e0; box-shadow: 0 0 0 6px var(--red); }
+.group-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; min-height: 230px; }
+.group-q { display: flex; flex-direction: column; gap: 16px; }
+.group-a { font-size: 42px; line-height: 1.35; font-weight: 600; background: #fff; border: 5px solid var(--ink); border-radius: 24px; padding: 28px 34px; box-shadow: 12px 12px 0 var(--green); }
+
+.hard-g-main { font-size: 56px; }
+.hard-g-sub { font-size: 40px; line-height: 1.25; }
+
+.gvg-visual { position: relative; }
+.save-dialog { position: absolute; left: 40px; bottom: -10px; width: 440px; background: #fff; border: 5px solid var(--ink); border-radius: 18px; padding: 18px 22px; text-align: left; box-shadow: 10px 10px 0 var(--blue); }
+.save-title { font-size: 20px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.save-q { font-size: 30px; font-weight: 720; margin-top: 6px; }
+.save-input { font-family: var(--mono); font-size: 22px; border: 3px solid var(--ink); border-radius: 10px; padding: 8px 12px; margin-top: 10px; background: #f6faf7; }
+.gvg-name { font-size: 96px; }
+.gvg-desc { font-size: 40px; }
+.gvg-note { font-size: 29px; max-width: 640px; line-height: 1.35; }
+
+.aichange { display: flex; flex-direction: column; gap: 40px; height: 100%; justify-content: center; }
+.aichange .h-lg { font-size: 70px; }
+.aichange-grid { display: grid; grid-template-columns: 640px 1fr; gap: 60px; align-items: center; min-height: 640px; }
+.chat { display: flex; flex-direction: column; gap: 26px; }
+.bubble { font-size: 34px; line-height: 1.35; padding: 22px 28px; border-radius: 26px; border: 4px solid #fff; }
+.bubble-me { align-self: flex-end; background: var(--blue); color: #fff; border-bottom-right-radius: 6px; }
+.bubble-ai { position: relative; background: #1d2420; color: #e8efe9; border-color: #3a4740; border-bottom-left-radius: 6px; padding-left: 70px; }
+.bubble-ai .sparkle { left: 26px; top: 22px; }
+.files-changed { font-size: 40px; color: #fff; font-weight: 700; }
+.files-n { font-size: 110px; color: var(--yellow); font-weight: 850; line-height: 1; }
+.files-changed small { display: block; font-size: 30px; color: #9fb0a6; font-weight: 500; margin-top: 6px; }
+.rescue .terminal-body { font-size: 26px; white-space: pre; }
+.aichange-right { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.before-after .appmock { width: 480px; }
+.aichange-caption { font-size: 38px; color: #fff; font-weight: 650; }
+.appmock { position: relative; width: 640px; background: #fff; border: 5px solid #fff; border-radius: 20px; overflow: hidden; color: var(--ink); }
+.appmock-bad { box-shadow: 0 0 0 6px var(--red); }
+.appmock-good { box-shadow: 0 0 0 6px var(--green); }
+.appmock-tag { position: absolute; right: 12px; top: 12px; z-index: 2; background: var(--ink); color: #fff; font-size: 18px; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+.appmock-bar { display: flex; align-items: center; gap: 18px; padding: 16px 20px; border-bottom: 3px solid #e3e8e5; font-size: 26px; }
+.appmock-btn { color: #fff; font-size: 20px; font-weight: 800; padding: 8px 18px; border-radius: 999px; border: 3px solid var(--ink); }
+.appmock-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 16px; }
+.appmock-grid.after { grid-template-columns: repeat(2, 1fr); }
+.appmock-card { border: 3px solid #e3e8e5; border-radius: 12px; overflow: hidden; }
+.appmock-photo { width: 100%; }
+.appmock-meta { display: flex; justify-content: space-between; align-items: center; font-size: 15px; padding: 6px 8px; color: var(--muted); }
+.appmock-flag { position: absolute; z-index: 3; background: var(--red); color: #fff; font-size: 22px; font-weight: 800; padding: 6px 14px; border-radius: 10px; border: 3px solid var(--ink); }
+
+.habit { gap: 26px; }
+.habit-def { font-size: 34px; line-height: 1.3; background: #fff; border: 4px solid var(--ink); border-radius: 16px; padding: 14px 24px; align-self: flex-start; }
+.habit-def b { font-weight: 800; }
+
+.limits .h-lg { font-size: 66px; }
+.limits-lead { margin-top: 10px; font-size: 36px; }
+.limits { gap: 24px; }
+.limit-list { gap: 12px; }
+.limit { padding: 10px 30px; }
+.limit-title { font-size: 38px; }
+.limit-sub { font-size: 26px; }
+.limit-sub code { font-family: var(--mono); background: #eef3f0; border-radius: 6px; padding: 0 6px; }
+.limit-hot { background: #fff4d6; box-shadow: 10px 10px 0 var(--yellow); }
+.big-code { font-size: 30px; font-weight: 800; background: var(--ink) !important; color: var(--yellow); padding: 2px 12px !important; }
+
+.expert-grid { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.expert-card { display: flex; flex-direction: column; }
+.expert-cmd { align-self: flex-start; font-size: 26px; }
+.expert-title { font-size: 42px; line-height: 1.1; }
+.expert-sub { font-size: 29px; line-height: 1.35; flex: 1; }
+.expert-ai { position: relative; margin-top: 22px; border-top: 3px dashed #cfd8d2; padding: 16px 0 0 44px; font-size: 26px; font-weight: 600; line-height: 1.3; }
+.expert-ai .sparkle { left: 4px; top: 14px; font-size: 26px; }
+
+.deck-log-wrap { position: relative; }
+.log-callouts { display: flex; justify-content: space-between; margin-bottom: 12px; padding: 0 26px; }
+.callout { font-size: 24px; font-weight: 750; background: var(--yellow); border: 3px solid var(--ink); border-radius: 10px; padding: 4px 12px; }
+
+.tomorrow-foot { display: flex; flex-direction: column; gap: 8px; font-size: 34px; color: var(--ink); }
+.tomorrow-note { color: var(--muted); font-size: 30px; }
+
+.quote { font-size: 64px; }
+.quote-strong { font-size: 84px; }
+.close-links { display: flex; flex-wrap: wrap; gap: 14px 34px; margin-top: 18px; font-size: 32px; }
+
+/* ---------- Fit fixes ---------- */
+.habit .h-lg { font-size: 78px; }
+.habit-badge { width: 92px; height: 92px; font-size: 50px; }
+.habit-def { font-size: 30px; padding: 10px 22px; }
+.habit-rows { gap: 22px; }
+.h-idea { font-size: 34px; }
+.h-cmd { font-size: 25px; padding: 14px 22px; }
+.h-prompt { font-size: 29px; padding: 16px 24px 16px 62px; }
+.deckrepo { grid-template-columns: 720px minmax(0, 1fr); }
+.deck-log-wrap { min-width: 0; }
+.deckrepo .lead { font-size: 36px; }
+.save-dialog { left: 60px; bottom: auto; top: -190px; }
+.copy-doc { min-height: 150px; }
+.save-dialog { left: 400px; top: 30px; width: 420px; z-index: 5; }
+.deckrepo .h-lg { font-size: 80px; }

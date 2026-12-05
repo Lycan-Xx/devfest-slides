@@ -22,8 +22,6 @@ npm run dev        # http://localhost:5173
 | `B` or `.` | Black screen |
 | `Home` / `End` | First / last slide |
 
-On the video slide, `Space`, `Enter` or `K` play and pause the video. Arrows and clickers still change slides.
-
 The presenter window stays in sync with the main window. Drag it to your laptop screen and keep the main window fullscreen on the projector. Syncing needs both windows on the same `http://` address (deployed site or `npm run preview`), not the USB file.
 
 ## Before the talk: add your media
@@ -32,12 +30,10 @@ Put these files in `public/media/` (keep the names). Until they exist, the slide
 
 | File | Slide | What |
 | --- | --- | --- |
-| `last-year.png` | 2 | Screenshot of last year's photo-sharing app |
-| `demo.mp4` | 12 | 60–90 s recording: AI breaks the gallery, `git restore .` brings it back |
-| `broken.png` | 12 (fallback) | Screenshot of the broken gallery |
-| `restored.png` | 12 (fallback) | Screenshot of the restored gallery |
+| `last-year.png` | 2 | Screenshot of GDG Post, last year's app |
+| `linus.jpg` | 9 | A photo of Linus Torvalds you have the right to use (Wikimedia Commons has freely licensed ones; credit the photographer) |
 
-If `demo.mp4` is missing or fails to play, slide 12 automatically shows the two screenshots instead.
+Slide 13 (AI changing more than you asked) is fully animated in code, so it needs no video or screenshots.
 
 Set `deckUrl` in `src/config.ts` to the deployed address so the QR code on the last slide points to it. If it's empty, the QR code uses whatever address the deck is opened from.
 
@@ -66,7 +62,7 @@ src/
   config.ts          deck URL, speaker details, media paths
   deck/              engine: stage scaling, navigation, presenter view
   components/ui.tsx  poster band, frame, reveal, terminal, media
-  slides/            the 23 slides, grouped by act
+  slides/            the 24 slides, grouped by act
   slides/index.tsx   slide order, click counts, timings, presenter notes
 scripts/gitlog.mjs   writes the repo's history for slide 21
 ```
