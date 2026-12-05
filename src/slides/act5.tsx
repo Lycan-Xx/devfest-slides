@@ -42,6 +42,7 @@ export function HabitsOverviewSlide(_: SlideProps) {
 
 function HabitCard({
   n,
+  definition,
   idea,
   ideaIcon,
   command,
@@ -49,6 +50,7 @@ function HabitCard({
   visual,
 }: {
   n: number;
+  definition: ReactNode;
   idea: ReactNode;
   ideaIcon: string;
   command: ReactNode;
@@ -69,6 +71,9 @@ function HabitCard({
             <h2 className="h-lg">{h.title}</h2>
           </Reveal>
         </div>
+        <Reveal delay={0.12} className="habit-def">
+          {definition}
+        </Reveal>
         <div className="habit-grid">
           <div className="habit-rows">
             <Reveal delay={0.2} className="h-row">
@@ -126,6 +131,7 @@ export function Habit1Slide(_: SlideProps) {
   return (
     <HabitCard
       n={1}
+      definition={<><b>Commit</b> = a save point, with a note saying what changed.</>}
       ideaIcon="📋"
       idea={<>A phone repairer's job card: write down what works <em>before</em> you open the phone.</>}
       command={
@@ -183,6 +189,7 @@ export function Habit2Slide(_: SlideProps) {
   return (
     <HabitCard
       n={2}
+      definition={<><b>Diff</b> = the before-and-after of every line that changed. Red was removed, green was added.</>}
       ideaIcon="🧾"
       idea="Count your change before you leave the shop."
       command={
@@ -241,6 +248,7 @@ export function Habit3Slide(_: SlideProps) {
   return (
     <HabitCard
       n={3}
+      definition={<><b>Restore</b> throws away changes you haven't committed. <b>Revert</b> cancels a commit you already made.</>}
       ideaIcon="↩"
       idea="Ctrl+Z for your whole project, not just one file."
       command={
@@ -344,6 +352,7 @@ export function Habit4Slide({ step }: SlideProps) {
   return (
     <HabitCard
       n={4}
+      definition={<><b>Branch</b> = a parallel copy of your project. Experiment there while <b>main</b> stays safe.</>}
       ideaIcon="✂"
       idea="A tailor never cuts the original pattern. He traces a copy and cuts that."
       command={
@@ -396,6 +405,7 @@ export function Habit5Slide(_: SlideProps) {
   return (
     <HabitCard
       n={5}
+      definition={<><b>Push</b> = upload your commits to GitHub. <b>Pull</b> = download them on another computer.</>}
       ideaIcon="💬"
       idea="WhatsApp chat backup: the phone falls in water, your chats come back."
       command={
