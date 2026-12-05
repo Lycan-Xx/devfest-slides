@@ -75,7 +75,7 @@ function HabitCard({
               <div className="h-label">The idea</div>
               <div className="h-idea">
                 <span className="h-icon">{ideaIcon}</span>
-                {idea}
+                <span>{idea}</span>
               </div>
             </Reveal>
             <Reveal delay={0.45} className="h-row">
@@ -202,41 +202,37 @@ export function Habit2Slide(_: SlideProps) {
 }
 
 function UndoVisual() {
-  const xs = [70, 210, 350, 490];
+  const xs = [70, 220, 370, 560];
   return (
-    <svg viewBox="0 0 640 380" width={640} height={380} className="undo-svg" aria-hidden>
-      <line x1={70} y1={230} x2={490} y2={230} stroke={C.ink} strokeWidth={6} />
+    <svg viewBox="0 0 640 400" width={640} height={400} className="undo-svg" aria-hidden>
+      <defs>
+        <marker id="undo-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 Z" fill={C.ink} />
+        </marker>
+      </defs>
+      <line x1={70} y1={260} x2={560} y2={260} stroke={C.ink} strokeWidth={6} />
       {xs.map((x, i) => (
-        <circle key={x} cx={x} cy={230} r={24} fill={i === 3 ? C.red : C.green} stroke={C.ink} strokeWidth={5} />
+        <circle key={x} cx={x} cy={260} r={26} fill={i === 3 ? C.red : C.green} stroke={C.ink} strokeWidth={5} />
       ))}
-      <text x={490} y={300} textAnchor="middle" className="svg-label c-red-fill">
+      <text x={560} y={335} textAnchor="middle" className="svg-label c-red-fill">
         broken
       </text>
-      <text x={350} y={300} textAnchor="middle" className="svg-label">
+      <text x={370} y={335} textAnchor="middle" className="svg-label">
         last save
       </text>
-      <motion.path
-        d="M490 196 C470 90 370 90 356 190"
-        fill="none"
-        stroke={C.ink}
-        strokeWidth={6}
-        strokeLinecap="round"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: [0, 1, 1, 0] }}
-        transition={{ duration: 2.6, repeat: Infinity, repeatDelay: 0.6, times: [0, 0.45, 0.85, 1] }}
-      />
+      <path d="M560 224 C540 100 390 100 374 222" fill="none" stroke={C.ink} strokeWidth={6} strokeLinecap="round" markerEnd="url(#undo-arrow)" />
+      <text x={466} y={92} textAnchor="middle" className="svg-label">
+        undo
+      </text>
       <motion.circle
-        r={14}
+        r={15}
         fill={C.yellow}
         stroke={C.ink}
         strokeWidth={4}
-        initial={{ cx: 490, cy: 196, opacity: 0 }}
-        animate={{ cx: [490, 470, 420, 370, 356], cy: [196, 120, 100, 120, 190], opacity: [0, 1, 1, 1, 0] }}
-        transition={{ duration: 1.2, repeat: Infinity, repeatDelay: 2, ease: "easeInOut" }}
+        initial={{ cx: 560, cy: 224, opacity: 0 }}
+        animate={{ cx: [560, 545, 466, 390, 374], cy: [224, 150, 128, 150, 222], opacity: [0, 1, 1, 1, 0] }}
+        transition={{ duration: 1.4, repeat: Infinity, repeatDelay: 1.4, ease: "easeInOut" }}
       />
-      <text x={420} y={60} textAnchor="middle" className="svg-label">
-        undo
-      </text>
     </svg>
   );
 }
@@ -250,10 +246,10 @@ export function Habit3Slide(_: SlideProps) {
       command={
         <>
           <Cmd>
-            git restore . <span className="c-dim"># not committed yet</span>
+            git restore . <span className="c-dim"># not saved yet</span>
           </Cmd>
           <Cmd>
-            git revert &lt;commit-id&gt; <span className="c-dim"># already committed</span>
+            git revert &lt;id&gt; <span className="c-dim"># committed</span>
           </Cmd>
         </>
       }
@@ -334,7 +330,7 @@ export function BranchDiagram({ step }: { step: number }) {
         {deleted && (
           <motion.g key="deleted" initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ opacity: 0 }} style={{ originX: "560px", originY: `${brY}px` }}>
             <path d={`M520 ${brY - 40} L600 ${brY + 40} M600 ${brY - 40} L520 ${brY + 40}`} stroke={C.red} strokeWidth={12} strokeLinecap="round" />
-            <text x={660} y={brY + 70} className="svg-label c-red-fill">
+            <text x={560} y={brY + 90} textAnchor="middle" className="svg-label c-red-fill">
               deleted. main is fine.
             </text>
           </motion.g>
@@ -353,12 +349,11 @@ export function Habit4Slide({ step }: SlideProps) {
       command={
         <>
           <Cmd>git switch -c feature/search</Cmd>
-          <Cmd>
-            git switch main <span className="c-dim">&amp;&amp;</span> git merge feature/search
-          </Cmd>
-          <Cmd>
-            git branch -D feature/search <span className="c-dim"># don't like it? delete</span>
-          </Cmd>
+          <div className="cmd-comment"># works? merge it</div>
+          <Cmd>git switch main</Cmd>
+          <Cmd>git merge feature/search</Cmd>
+          <div className="cmd-comment"># a mess? delete it</div>
+          <Cmd>git branch -D feature/search</Cmd>
         </>
       }
       prompt="Create a new branch called feature/search and do all the work there. Don't touch main."
@@ -407,7 +402,7 @@ export function Habit5Slide(_: SlideProps) {
         <>
           <Cmd>git push</Cmd>
           <Cmd>
-            git push -u origin main <span className="c-dim"># the first time</span>
+            git push -u origin main <span className="c-dim"># 1st time</span>
           </Cmd>
         </>
       }

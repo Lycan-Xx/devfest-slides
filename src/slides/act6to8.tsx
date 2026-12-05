@@ -106,7 +106,7 @@ export function DeckRepoSlide(_: SlideProps) {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.3 + i * 0.06 }}
             >
-              <span className="c-yellow">{c.hash}</span> <span className="c-dim">{c.date}</span> {c.message}
+              <span className="c-yellow">{c.hash}</span> {c.message}
             </motion.div>
           ))}
         </Terminal>

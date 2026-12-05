@@ -15,6 +15,7 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
   const [black, setBlack] = useState(false);
   const [hint, setHint] = useState(true);
   const slide = slides[pos.index];
+  const View = slide.render;
 
   useKeyboard({
     next,
@@ -55,7 +56,7 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
             exit="exit"
             transition={{ type: "spring", stiffness: 120, damping: 22, mass: 0.9 }}
           >
-            {slide.render({ step: pos.step })}
+            <View step={pos.step} />
           </motion.section>
         </AnimatePresence>
         <div className="progress" aria-hidden>

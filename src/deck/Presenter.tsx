@@ -10,6 +10,13 @@ function fmt(s: number) {
   return `${s < 0 ? "-" : ""}${m}:${r.toString().padStart(2, "0")}`;
 }
 
+function upcomingView(slides: SlideDef[], pos: { index: number; step: number }) {
+  const s = slides[pos.index];
+  if (s.steps - 1 > pos.step) return { C: s.render };
+  const n = slides[pos.index + 1];
+  return n ? { C: n.render } : null;
+}
+
 /** Opened with P from the main deck. Shows notes, next slide and a timer. Stays in sync. */
 export function Presenter({ slides }: { slides: SlideDef[] }) {
   const { pos, next, prev, goTo, total } = useDeck(slides);
@@ -26,6 +33,8 @@ export function Presenter({ slides }: { slides: SlideDef[] }) {
   }, [pos, startedAt]);
 
   const slide = slides[pos.index];
+  const View = slide.render;
+  const NextView = upcomingView(slides, pos);
   const upcoming = slide.steps - 1 > pos.step ? { s: slide, step: pos.step + 1 } : slides[pos.index + 1] ? { s: slides[pos.index + 1], step: 0 } : null;
   const elapsed = startedAt ? (now - startedAt) / 1000 : 0;
   const planned = slides.slice(0, pos.index).reduce((a, s) => a + s.seconds, 0);
@@ -49,7 +58,7 @@ export function Presenter({ slides }: { slides: SlideDef[] }) {
         <div className="p-main">
           <div className="p-current">
             <Stage className="p-stage">
-              <section className="slide">{slide.render({ step: pos.step, preview: true })}</section>
+              <section className="slide"><View key={slide.id} step={pos.step} preview /></section>
             </Stage>
           </div>
           <aside className="p-side">
@@ -57,7 +66,7 @@ export function Presenter({ slides }: { slides: SlideDef[] }) {
               <div className="p-label">Next</div>
               {upcoming ? (
                 <Stage className="p-stage">
-                  <section className="slide">{upcoming.s.render({ step: upcoming.step, preview: true })}</section>
+                  <section className="slide">{NextView && <NextView.C key={upcoming.s.id + "-next"} step={upcoming.step} preview />}</section>
                 </Stage>
               ) : (
                 <div className="p-end">End of deck</div>

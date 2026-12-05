@@ -122,7 +122,7 @@ export function LoopSlide(_: SlideProps) {
             </p>
           </Reveal>
         </div>
-        <svg className="loop-svg" viewBox="0 0 920 840" width={920} height={840}>
+        <svg className="loop-svg" viewBox="-110 0 1140 840" width={920} height={678}>
           <motion.circle
             cx={cx}
             cy={cy}

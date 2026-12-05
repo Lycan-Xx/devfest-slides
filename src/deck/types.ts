@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ComponentType } from "react";
 
 export type SlideProps = {
   /** Current build step on this slide, starting at 0. */
@@ -19,5 +19,5 @@ export type SlideDef = {
   seconds: number;
   /** Which act of the talk this slide belongs to. */
   act: string;
-  render: (props: SlideProps) => ReactNode;
+  render: ComponentType<SlideProps>;
 };
