@@ -146,7 +146,7 @@ export function Terminal({
 }
 
 /** Image that shows a clear "add this file" card instead of a broken icon when missing. */
-export function Media({ src, alt, className }: { src: string; alt: string; className?: string }) {
+export function Media({ src, alt, className, caption }: { src: string; alt: string; className?: string; caption?: string }) {
   return (
     <div className={`media ${className ?? ""}`}>
       <img
@@ -160,7 +160,17 @@ export function Media({ src, alt, className }: { src: string; alt: string; class
       <div className="media-missing">
         <strong>{alt}</strong>
         <code>public/{src}</code>
+        {caption && <span>{caption}</span>}
       </div>
     </div>
+  );
+}
+
+/** A link that opens in a new tab. Shows the address without https:// unless children are given. */
+export function Link({ href, children, className = "" }: { href: string; children?: ReactNode; className?: string }) {
+  return (
+    <a className={`link ${className}`} href={href} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
+      {children ?? href.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+    </a>
   );
 }

@@ -74,11 +74,11 @@ export function LastYearSlide(_: SlideProps) {
           </Reveal>
           <Reveal delay={0.1}>
             <h2 className="h-lg">
-              I built this app live, <em>in under 30&nbsp;minutes.</em>
+              I built <span className="nowrap">GDG Post</span> live, <em>in under 30&nbsp;minutes.</em>
             </h2>
           </Reveal>
           <Reveal delay={0.25}>
-            <p className="lead">An event photo-sharing app, with Firebase and AI. The point: building is easier than you think.</p>
+            <p className="lead">A mini social app for events: everyone shares their photos from the day. Last year's photos are still there.</p>
           </Reveal>
           <Reveal delay={0.9}>
             <p className="lead strong">This year: what happens <u>after</u> you build?</p>
@@ -94,9 +94,9 @@ export function LastYearSlide(_: SlideProps) {
             <i />
             <i />
             <i />
-            <span>photo-sharing app · last year</span>
+            <span>GDG Post · DevFest Yola 2025</span>
           </div>
-          <Media src={config.media.lastYear} alt="Screenshot of last year's photo-sharing app" />
+          <Media src={config.media.lastYear} alt="Screenshot of GDG Post" />
         </motion.div>
       </div>
     </Frame>

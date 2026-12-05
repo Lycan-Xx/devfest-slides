@@ -3,10 +3,10 @@ import { C, Frame, Reveal, spring } from "../components/ui";
 import type { SlideProps } from "../deck/types";
 
 const ROLES = [
-  { name: "LycanForge", role: "Founder · software agency, Yola", color: C.blue },
+  { name: "LycanForge", role: "Founder · we build your software and maintain it", color: C.blue },
   { name: "Hacksat Tech", role: "CTO", color: C.green },
-  { name: "Kugal Jobs", role: "Co-founder", color: C.yellow },
-  { name: "Jalolink", role: "Built it · MAU delivery platform", color: C.red },
+  { name: "Kugal Jobs", role: "Co-founder · connecting job seekers and employers", color: C.yellow },
+  { name: "Jalolink", role: "Groceries delivered to MAU hostels", color: C.red },
 ];
 
 export function WhoSlide(_: SlideProps) {
@@ -25,7 +25,7 @@ export function WhoSlide(_: SlideProps) {
             <ul className="who-facts">
               <li>Self-taught full-stack developer</li>
               <li>Chemistry student at MAU</li>
-              <li>Started out fixing phones</li>
+              <li>Started in IT as an apprentice at FCE Yola</li>
             </ul>
           </Reveal>
         </div>
@@ -44,7 +44,7 @@ export function WhoSlide(_: SlideProps) {
             </motion.div>
           ))}
           <Reveal delay={1} className="who-stakes">
-            I ship with AI every day. When it breaks, <strong>real users notice.</strong>
+            I build with AI every day. <strong>Most of today comes from things I broke.</strong>
           </Reveal>
         </div>
       </div>
